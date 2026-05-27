@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegación Segura y Responsable</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: white;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 2rem;
+            box-sizing: border-box;
+            animation: slideIn 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            max-width: 1100px;
+            backdrop-filter: blur(16px);
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 100;
+        }
+
+        .btn-nav {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            padding: 0.8rem 2.2rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: #38bdf8;
+            color: #030712;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.3);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #38bdf8, #22c55e);
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        .alert-box {
+            @apply bg-gray-900/90 p-4 rounded-xl border-l-4 border-sky-500 text-left mb-3;
+        }
+
+        .card::-webkit-scrollbar { width: 6px; }
+        .card::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <div class="slide active" id="slide-0">
+        <div class="card">
+            <span class="text-sky-400 font-bold uppercase tracking-widest text-xs mb-4 block">Seguridad Digital</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6">Escudo <span class="gradient-text">Digital</span></h1>
+            <p class="text-xl text-slate-400 mb-8">Estrategias para una navegación segura, validación de sitios y protección de datos</p>
+            <div class="flex justify-center gap-8 text-sky-400">
+                <i class="fas fa-user-shield text-4xl"></i>
+                <i class="fas fa-lock text-4xl"></i>
+                <i class="fas fa-network-wired text-4xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-1">
+        <h2 class="text-4xl font-bold mb-6 text-sky-400">El Candado de Internet: HTTPS</h2>
+        <div class="card text-left">
+            <p class="text-slate-300 text-sm mb-6">Cuando viajas por la web, tus datos (contraseñas, mensajes) pueden ir expuestos o protegidos:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-red-500/10 p-6 rounded-xl border border-red-500/30">
+                    <h3 class="text-lg font-bold text-red-400 mb-2"><i class="fas fa-unlock mr-2"></i>HTTP (No seguro)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Los datos viajan en texto plano. Cualquier intermediario en la red Wi-Fi puede leer tus contraseñas. Es como enviar una carta sin sobre.
+                    </p>
+                </div>
+                <div class="bg-emerald-500/10 p-6 rounded-xl border border-emerald-500/30">
+                    <h3 class="text-lg font-bold text-emerald-400 mb-2"><i class="fas fa-lock mr-2"></i>HTTPS (Seguro)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        La <strong>S</strong> significa "Secure". Los datos viajan **encriptados** (en un código secreto). Nadie los puede leer en el camino. Es una caja fuerte.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-4 p-3 bg-gray-900 rounded-lg text-center text-xs text-amber-400 border border-amber-500/20">
+                <i class="fas fa-exclamation-triangle mr-2"></i><strong>¡Regla de Oro!</strong> Nunca escribas contraseñas en un sitio que no tenga el candadito o HTTPS.
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-2">
+        <h2 class="text-4xl font-bold mb-6 text-sky-400">La Gran Trampa: El candado no es la verdad</h2>
+        <div class="card text-left">
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="md:w-1/2 space-y-4">
+                    <h3 class="text-xl font-bold text-sky-300">¿Qué garantiza realmente?</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        El candado solo significa que la conexión es **privada**. 
+                    </p>
+                    <p class="text-xs text-slate-400 font-semibold bg-sky-500/5 p-3 rounded-lg border-l-4 border-sky-400">
+                        ¡Cuidado! Un estafador puede crear una página falsa y ponerle el candado. La conexión será segura, pero el sitio sigue siendo una trampa.
+                    </p>
+                </div>
+                <div class="md:w-1/2 bg-gray-900 p-5 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-xs text-slate-400 uppercase mb-3">Checklist para revisar un sitio:</h4>
+                    <ul class="text-xs space-y-2.5 text-slate-300">
+                        <li><i class="fas fa-link text-sky-400 mr-2"></i><strong>Mira la URL con lupa:</strong> ¿Dice el nombre real o una imitación extraña?</li>
+                        <li><i class="fas fa-certificate text-sky-400 mr-2"></i><strong>Errores raros:</strong> Desconfía si tiene faltas de ortografía o logos pixelados.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-3">
+        <h2 class="text-4xl font-bold mb-6 text-sky-400">¿Qué es el Phishing?</h2>
+        <div class="card text-left">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="alert-box">
+                    <span class="text-xs font-bold text-sky-400 uppercase block mb-1">1. El Anzuelo</span>
+                    <p class="text-xs text-slate-400">Te llega un mensaje urgente por WhatsApp o SMS diciendo que van a bloquear tu cuenta si no entras ya a un link.</p>
+                </div>
+                <div class="alert-box">
+                    <span class="text-xs font-bold text-sky-400 uppercase block mb-1">2. El Clon</span>
+                    <p class="text-xs text-slate-400">El link abre una página idéntica a la real (mismos colores y logos). Parece todo normal.</p>
+                </div>
+                <div class="alert-box">
+                    <span class="text-xs font-bold text-sky-400 uppercase block mb-1">3. El Robo</span>
+                    <p class="text-xs text-slate-400">Escribes tu contraseña y al darle ingresar, tus datos van directo al estafador. Perdiste la cuenta.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-4">
+        <div class="card border-emerald-500 border-2">
+            <h1 class="text-3xl font-extrabold mb-2 gradient-text">Misión: Inspectores de la Red</h1>
+            <p class="text-xs mb-4 text-slate-400 italic">En parejas. Abran una presentación de solo 3 diapositivas para responder:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-sky-500/20">
+                    <h4 class="font-bold text-sky-400 mb-2 text-sm"><i class="fas fa-tasks mr-2"></i>Pasos a realizar:</h4>
+                    <ol class="text-xs space-y-3 list-decimal list-inside text-slate-300">
+                        <li><strong>El Juego del Candado:</strong> Entren a la página del liceo o a Plan Ceibal. Hagan clic en el candado al lado de la dirección. Anoten: *¿Quién dice el navegador que es el dueño de la página?*</li>
+                        <li><strong>Caza de Trampas:</strong> Miren esta dirección falsa: <code class="text-red-400 block my-1 font-mono bg-black/40 p-1 rounded">https://www.netflix.com-login-secure.xyz/</code> Respondan: *¿En qué letra o palabra se nota que es una imitación?*</li>
+                        <li><strong>Tu Regla de Oro:</strong> Escriban un consejo bien corto para enseñarle a un familiar a no caer en un mensaje falso de WhatsApp.</li>
+                    </ol>
+                </div>
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-emerald-500/20 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-emerald-400 mb-2 text-sm"><i class="fas fa-check-circle mr-2"></i>¿Cómo se entrega?</h4>
+                        <ul class="text-xs space-y-2 text-slate-300">
+                            <li><i class="fas fa-users text-sky-400 mr-2"></i>En parejas (2 integrantes).</li>
+                            <li><i class="fas fa-desktop text-sky-400 mr-2"></i>Documento corto o presentación de 3 diapositivas.</li>
+                            <li><i class="fas fa-camera text-sky-400 mr-2"></i><strong>Obligatorio:</strong> Incluir captura de pantalla que muestre que hicieron la prueba en el navegador.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-center text-[11px] text-emerald-400 font-semibold">
+                        <i class="fas fa-upload mr-1"></i> Subir el archivo o enlace de Canva a la plataforma.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-nav" onclick="prevSlide()"><i class="fas fa-chevron-left mr-2"></i>Atrás</button>
+        <button class="btn-nav" onclick="nextSlide()">Siguiente<i class="fas fa-chevron-right ml-2"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+
+        function updateProgress() {
+            const percent = ((currentSlide + 1) / slides.length) * 100;
+            progress.style.width = percent + '%';
+        }
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
